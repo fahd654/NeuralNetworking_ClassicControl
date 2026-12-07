@@ -1,0 +1,23 @@
+STUDENT 2 HANDOFF CHECK — 7 December 2026
+
+Technical handoff: ready. Final submission administration: not yet complete.
+
+Checked against the Student 2 implementation, acceptance and writing requirements in MountainCar_Project_Guide.docx (build_project_guide.py, section 5).
+
+Implementation: separate frozen target; optimiser attached only to online parameters; gather recorded actions; detached DQN target; terminal-only mask; MSE; gradients and optimiser step; callable seeded training loop; warm-up, sampling, target-copy schedules; actual-config saving; periodic checkpoints and logs.
+
+Evidence: genuine Colab outputs retained for target arithmetic, online/target weight checks and 1,250-step integration test. Smoke test checks 128 updates, first update at 1008, target copies at 600/1200, finite diagnostics, logs, loaded config and changed weights. Reloaded-network demonstration confirms identical Q-values and greedy actions. Periodic checkpoint demonstration passed at 500/1000 steps.
+
+Independently checked 20 downloaded run archives: five original, five normalised and ten learning-rate runs. All completed 120000 steps/59504 updates; target-copy records match 600-step intervals; loss/TD diagnostics finite; final evaluation uses the same preliminary seeds 2000–2019. Models, metadata and logs are present. No training rerun during this review; local PyTorch/Gymnasium are unavailable. Python notebook cells parse. The notebook has not been claimed as a final clean integrated execution.
+
+Retained settings: learning_rate=0.004, observation_scaling=none, MSE; remaining CONFIG unchanged. Original mean return -102.90, success100/100. Normalised -136.29, success77/100. Learning rate0.001 -123.94, success80/100; 0.0005 -171.76, success32/100. Five trained models per setting, 20 evaluation episodes per model.
+
+Notebook: synced executed Colab copy locally; corrected stale Student 2 status text; added Q-value/discounting/replay/backprop explanation; added handoff notes and actual Student 2 contribution. Long runners switched off, outputs retained. Student 3's sections and code left unchanged.
+
+Files: original and normalisation archives are in ../baseline-results. Learning-rate archives are in ../normalised-results (the folder name does not describe their contents). Each archive carries the config and package versions. The five original archives are the preliminary baseline evidence, not a substitute for the final matched comparison.
+
+Limitations: reserved evaluation seeds1000–1049 unused; Huber not tested; exact checkpoint resumption not implemented; Drive=False means runtime storage is temporary. Current method assertions intentionally accept DQN only. The target calculation inside train_step is the extension point; train also checks the method. No Student 3 implementation performed.
+
+Before submission: fill names/IDs; complete/check every exact AI prompt, response summary and actual use in the group disclosure; finalise reference format; perform the group's final clean execution. Student 1 owns previously identified Section2 wording and Section7 reward-comment corrections. These are not implemented as Student 2 work.
+
+COLAB SYNC NOTE: This local notebook is the updated handoff copy. Colab download succeeded, but its browser connection then stopped responding. Final local handoff edits and disabled long-run flags have NOT been applied to the live Colab notebook. Use/upload this local copy for handoff. No new training was started.
